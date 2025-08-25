@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2>{{ action }} Workout</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input name="date" type="date" class="form-control" value="{{ (date.today().isoformat()) }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Workout type</label>
+        <input name="workout_type" class="form-control" required value="{{ last_workout_type or '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Duration (hours)</label>
+        <input name="duration_hours" type="number" step="0.1" class="form-control">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Steps</label>
+        <input name="steps" type="number" class="form-control">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Notes</label>
+        <textarea name="notes" class="form-control" rows="4"></textarea>
+      </div>
+      <button class="btn btn-primary">{{ action }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('history') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

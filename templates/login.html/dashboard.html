@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2>Welcome, {{ current_user.name }}!</h2>
+    <p class="text-muted">Here's your fitness summary.</p>
+  </div>
+  <a class="btn btn-success" href="{{ url_for('create_workout') }}">+ Log Workout</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Total workouts</h5>
+      <h2>{{ total }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Total steps</h5>
+      <h2>{{ total_steps }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Last workout type (session)</h5>
+      <h2>{{ last_workout_type or '—' }}</h2>
+    </div>
+  </div>
+</div>
+
+<div>
+  <h4>Most recent workout</h4>
+  {% if last %}
+    <div class="card p-3 mb-3">
+      <strong>{{ last.workout_type }}</strong> — {{ last.date }}<br>
+      {% if last.duration_hours %}Duration: {{ last.duration_hours }} hours • {% endif %}
+      {% if last.steps %}Steps: {{ last.steps }} • {% endif %}
+      <div class="text-muted mt-2">{{ last.notes }}</div>
+    </div>
+  {% else %}
+    <p class="text-muted">No workouts logged yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

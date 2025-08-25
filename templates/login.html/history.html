@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Workout History</h2>
+  <a class="btn btn-success" href="{{ url_for('create_workout') }}">+ Log Workout</a>
+</div>
+
+{% if workouts %}
+  <div class="list-group">
+    {% for w in workouts %}
+      <div class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <h5 class="mb-1">{{ w.workout_type }} <small class="text-muted">— {{ w.date }}</small></h5>
+          <p class="mb-1">
+            {% if w.duration_hours %}Duration: {{ w.duration_hours }} hrs • {% endif %}
+            {% if w.steps %}Steps: {{ w.steps }}{% endif %}
+          </p>
+          {% if w.notes %}<small class="text-muted">{{ w.notes }}</small>{% endif %}
+        </div>
+        <div class="btn-group">
+          <form method="post" action="{{ url_for('delete_workout', workout_id=w.id) }}" onsubmit="return confirm('Delete workout?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No workouts yet. Start by logging one!</p>
+{% endif %}
+{% endblock %}
